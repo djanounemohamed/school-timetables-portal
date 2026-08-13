@@ -1,0 +1,611 @@
+<!--
+  نسخة متوافقة مع صفحات Blogger.
+  ألصق الكود كاملًا في صفحة جديدة بعد اختيار وضع HTML، ثم انشر دون الانتقال إلى وضع الإنشاء.
+-->
+<style id="mokhtar-middle-timetable-app-styles">
+#mokhtar-middle-timetable-app{
+      --navy:#102a43;--navy2:#17466f;--blue:#2563eb;--blue-soft:#eff6ff;
+      --green:#15803d;--green-soft:#f0fdf4;--amber:#b45309;--amber-soft:#fffbeb;
+      --red:#b91c1c;--red-soft:#fef2f2;--purple:#7e22ce;--ink:#172033;
+      --muted:#64748b;--line:#dbe3ed;--bg:#f3f6fa;--white:#fff;
+      --shadow:0 10px 32px rgba(15,42,67,.09);--radius:14px
+    }#mokhtar-middle-timetable-app,#mokhtar-middle-timetable-app *{box-sizing:border-box}#mokhtar-middle-timetable-app{scroll-behavior:smooth}#mokhtar-middle-timetable-app{margin:0;background:var(--bg);color:var(--ink);font-family:"Tahoma","Arial",sans-serif;line-height:1.55}#mokhtar-middle-timetable-app button,#mokhtar-middle-timetable-app input,#mokhtar-middle-timetable-app select,#mokhtar-middle-timetable-app textarea{font:inherit}#mokhtar-middle-timetable-app button{cursor:pointer}#mokhtar-middle-timetable-app .hero{background:linear-gradient(150deg,#f3edff 0%,#e4d7fd 48%,#d3bdfb 100%);color:var(--ink);padding:22px 18px 32px;position:relative;overflow:hidden}#mokhtar-middle-timetable-app .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 18% 22%,rgba(124,58,237,.10) 0 2px,transparent 3px),radial-gradient(circle at 82% 68%,rgba(124,58,237,.08) 0 2px,transparent 3px);background-size:42px 42px,58px 58px;opacity:.7}#mokhtar-middle-timetable-app .hero-inner{max-width:900px;margin:auto;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}#mokhtar-middle-timetable-app .platform-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #d8c6fb;color:#6d28d9;padding:6px 16px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(109,40,217,.12)}#mokhtar-middle-timetable-app .credit-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #ece2fd;border-radius:14px;padding:8px 18px 8px 8px;box-shadow:0 8px 22px rgba(76,29,149,.12)}#mokhtar-middle-timetable-app .credit-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#c026d3);flex-shrink:0;overflow:hidden;display:grid;place-items:center}#mokhtar-middle-timetable-app .credit-avatar span{font-size:13px;font-weight:900;color:#fff;letter-spacing:.5px}#mokhtar-middle-timetable-app .credit-text{text-align:right}#mokhtar-middle-timetable-app .credit-text b{display:block;font-size:12.5px;color:var(--ink)}#mokhtar-middle-timetable-app .credit-text span{font-size:10.5px;color:var(--muted);font-weight:600}#mokhtar-middle-timetable-app .hero h1{font-size:clamp(23px,4vw,36px);margin:2px 0 0;line-height:1.28;color:var(--ink)}#mokhtar-middle-timetable-app .hero h1 .accent{background:linear-gradient(135deg,#7c3aed,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}#mokhtar-middle-timetable-app .hero p{margin:0;color:#4c1d95;opacity:.82;font-size:13.5px;max-width:760px}#mokhtar-middle-timetable-app .hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:2px}#mokhtar-middle-timetable-app .hero-stat{padding:9px 20px;border:1px solid #ece2fd;background:#fff;border-radius:12px;text-align:center;min-width:88px;box-shadow:0 6px 16px rgba(109,40,217,.08)}#mokhtar-middle-timetable-app .hero-stat b{display:block;color:#6d28d9;font-size:21px}#mokhtar-middle-timetable-app .hero-stat span{font-size:10.5px;color:var(--muted);font-weight:700}#mokhtar-middle-timetable-app .nav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 14px rgba(15,42,67,.07)}#mokhtar-middle-timetable-app .nav-inner{max-width:1320px;margin:auto;display:flex;gap:2px;padding:0 12px;overflow-x:auto}#mokhtar-middle-timetable-app .tab-btn{border:0;background:transparent;color:var(--muted);padding:13px 15px;border-bottom:3px solid transparent;white-space:nowrap;font-weight:800;font-size:13px}#mokhtar-middle-timetable-app .tab-btn:hover{color:var(--blue);background:#f8fafc}#mokhtar-middle-timetable-app .tab-btn.active{color:var(--blue);border-bottom-color:var(--blue)}#mokhtar-middle-timetable-app main{max-width:1320px;margin:-20px auto 34px;padding:0 14px;position:relative;z-index:2}#mokhtar-middle-timetable-app .page{display:none}#mokhtar-middle-timetable-app .page.active{display:block}#mokhtar-middle-timetable-app .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}#mokhtar-middle-timetable-app .card-head{padding:13px 17px;border-bottom:1px solid var(--line);background:#fbfdff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#mokhtar-middle-timetable-app .card-head h2,#mokhtar-middle-timetable-app .card-head h3{margin:0;font-size:15px}#mokhtar-middle-timetable-app .card-body{padding:16px}#mokhtar-middle-timetable-app .guide{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}#mokhtar-middle-timetable-app .guide-step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 4px 14px rgba(15,42,67,.05);display:flex;gap:9px;align-items:flex-start}#mokhtar-middle-timetable-app .guide-step b{width:27px;height:27px;background:var(--blue);color:#fff;border-radius:8px;display:grid;place-items:center;flex:none}#mokhtar-middle-timetable-app .guide-step span{font-size:11.5px;font-weight:700;color:#475569}#mokhtar-middle-timetable-app .guide-step strong{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}#mokhtar-middle-timetable-app .grid{display:grid;gap:12px}#mokhtar-middle-timetable-app .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}#mokhtar-middle-timetable-app .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}#mokhtar-middle-timetable-app .grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}#mokhtar-middle-timetable-app .field{display:flex;flex-direction:column;gap:5px}#mokhtar-middle-timetable-app .field label{font-size:11px;font-weight:800;color:var(--muted)}#mokhtar-middle-timetable-app .input,#mokhtar-middle-timetable-app .select,#mokhtar-middle-timetable-app .textarea{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;background:#fff;padding:8px 10px;color:var(--ink);outline:0}#mokhtar-middle-timetable-app .input:focus,#mokhtar-middle-timetable-app .select:focus,#mokhtar-middle-timetable-app .textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.08)}#mokhtar-middle-timetable-app .textarea{min-height:80px;resize:vertical}#mokhtar-middle-timetable-app .inline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#mokhtar-middle-timetable-app .btn{border:1px solid transparent;border-radius:8px;padding:7px 12px;font-weight:800;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}#mokhtar-middle-timetable-app .btn-primary{background:var(--blue);color:#fff}#mokhtar-middle-timetable-app .btn-primary:hover{background:#1d4ed8}#mokhtar-middle-timetable-app .btn-green{background:var(--green);color:#fff}#mokhtar-middle-timetable-app .btn-green:hover{background:#166534}#mokhtar-middle-timetable-app .btn-soft{background:#fff;color:#334155;border-color:#cbd5e1}#mokhtar-middle-timetable-app .btn-soft:hover{background:#f8fafc}#mokhtar-middle-timetable-app .btn-amber{background:var(--amber-soft);color:var(--amber);border-color:#fcd34d}#mokhtar-middle-timetable-app .btn-red{background:var(--red-soft);color:var(--red);border-color:#fecaca}#mokhtar-middle-timetable-app .btn-lg{padding:10px 18px;font-size:13px}#mokhtar-middle-timetable-app .hint{font-size:11px;color:var(--muted)}#mokhtar-middle-timetable-app .note{border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.75}#mokhtar-middle-timetable-app .note-blue{background:var(--blue-soft);border:1px solid #bfdbfe;color:#1e3a8a}#mokhtar-middle-timetable-app .note-green{background:var(--green-soft);border:1px solid #bbf7d0;color:#166534}#mokhtar-middle-timetable-app .note-amber{background:var(--amber-soft);border:1px solid #fde68a;color:#92400e}#mokhtar-middle-timetable-app .level-card{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff}#mokhtar-middle-timetable-app .level-card h3{font-size:13px;margin:0 0 8px}#mokhtar-middle-timetable-app .level-chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-size:10px;font-weight:900}#mokhtar-middle-timetable-app .switch-row{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12px;font-weight:700}#mokhtar-middle-timetable-app .switch-row input{width:17px;height:17px;accent-color:var(--blue)}#mokhtar-middle-timetable-app .table-wrap{overflow:auto}#mokhtar-middle-timetable-app .data-table{border-collapse:collapse;width:100%;min-width:760px;font-size:11.5px}#mokhtar-middle-timetable-app .data-table th,#mokhtar-middle-timetable-app .data-table td{border:1px solid var(--line);padding:7px 8px;text-align:center}#mokhtar-middle-timetable-app .data-table th{background:#f1f5f9;color:#475569;font-size:10.5px;position:sticky;top:0;z-index:1}#mokhtar-middle-timetable-app .data-table td:first-child,#mokhtar-middle-timetable-app .data-table th:first-child{text-align:right;font-weight:800;min-width:160px}#mokhtar-middle-timetable-app .hours-input{width:58px;text-align:center;border:1px solid #cbd5e1;border-radius:6px;padding:4px}#mokhtar-middle-timetable-app .hours-input:focus{border-color:var(--blue);outline:0}#mokhtar-middle-timetable-app .subject-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-left:6px;vertical-align:middle}#mokhtar-middle-timetable-app .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:900}#mokhtar-middle-timetable-app .pill-blue{background:var(--blue-soft);color:var(--blue)}#mokhtar-middle-timetable-app .pill-green{background:var(--green-soft);color:var(--green)}#mokhtar-middle-timetable-app .pill-amber{background:var(--amber-soft);color:var(--amber)}#mokhtar-middle-timetable-app .pill-red{background:var(--red-soft);color:var(--red)}#mokhtar-middle-timetable-app .teacher-row{display:grid;grid-template-columns:190px 1fr auto;gap:10px;align-items:center;border-bottom:1px dashed var(--line);padding:9px 0}#mokhtar-middle-timetable-app .teacher-row:last-child{border-bottom:0}#mokhtar-middle-timetable-app .teacher-name{font-size:12px;font-weight:900}#mokhtar-middle-timetable-app .teacher-input{direction:rtl}#mokhtar-middle-timetable-app .assignment-select{min-width:120px;border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;background:#fff}#mokhtar-middle-timetable-app .toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#mokhtar-middle-timetable-app .spacer{flex:1}#mokhtar-middle-timetable-app .generator-banner{background:linear-gradient(135deg,#1e3a8a,#2563eb,#0f766e);color:#fff;border-radius:14px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px;box-shadow:var(--shadow)}#mokhtar-middle-timetable-app .generator-banner h2{font-size:18px;margin:0 0 4px}#mokhtar-middle-timetable-app .generator-banner p{font-size:11.5px;color:#dbeafe;margin:0;max-width:730px}#mokhtar-middle-timetable-app .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:14px}#mokhtar-middle-timetable-app .metric{background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;text-align:center;box-shadow:0 4px 12px rgba(15,42,67,.04)}#mokhtar-middle-timetable-app .metric b{display:block;font-size:21px;color:var(--blue)}#mokhtar-middle-timetable-app .metric span{font-size:10.5px;color:var(--muted);font-weight:800}#mokhtar-middle-timetable-app .schedule-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}#mokhtar-middle-timetable-app .schedule{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;table-layout:fixed;font-size:10.5px}#mokhtar-middle-timetable-app .schedule th,#mokhtar-middle-timetable-app .schedule td{border-left:1px solid var(--line);border-bottom:1px solid var(--line);height:72px;text-align:center;vertical-align:middle;padding:4px}#mokhtar-middle-timetable-app .schedule th{background:#f1f5f9;color:#334155;font-size:10.5px;height:auto;padding:8px}#mokhtar-middle-timetable-app .schedule th:last-child,#mokhtar-middle-timetable-app .schedule td:last-child{border-left:0}#mokhtar-middle-timetable-app .schedule tr:last-child td{border-bottom:0}#mokhtar-middle-timetable-app .schedule .period-col{width:105px;background:#f8fafc;font-weight:900}#mokhtar-middle-timetable-app .period-col small{display:block;color:var(--muted);direction:ltr;font-weight:600}#mokhtar-middle-timetable-app .slot{position:relative;background:#fff;transition:.15s}#mokhtar-middle-timetable-app .slot:hover{background:#f8fbff}#mokhtar-middle-timetable-app .slot.empty{color:#cbd5e1}#mokhtar-middle-timetable-app .slot.drop-ready{outline:3px solid #60a5fa;outline-offset:-3px;background:#eff6ff}#mokhtar-middle-timetable-app .slot.closed{background:repeating-linear-gradient(135deg,#f1f5f9,#f1f5f9 6px,#e2e8f0 6px,#e2e8f0 12px);color:#64748b;font-weight:900}#mokhtar-middle-timetable-app .activity{height:100%;min-height:62px;border-radius:8px;padding:5px;border:1px solid rgba(15,23,42,.12);display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:grab;box-shadow:0 2px 6px rgba(15,23,42,.06)}#mokhtar-middle-timetable-app .activity:active{cursor:grabbing}#mokhtar-middle-timetable-app .activity strong{font-size:11px}#mokhtar-middle-timetable-app .activity small{font-size:9px;color:#334155}#mokhtar-middle-timetable-app .activity .kind{font-size:8.5px;font-weight:900;opacity:.78}#mokhtar-middle-timetable-app .activity.practical{background:linear-gradient(135deg,#ede9fe,#e0f2fe)!important;border-color:#a78bfa}#mokhtar-middle-timetable-app .activity.remedial{background:linear-gradient(135deg,#fef3c7,#ffedd5)!important;border-color:#f59e0b}#mokhtar-middle-timetable-app .activity.pe{background:linear-gradient(135deg,#dcfce7,#ccfbf1)!important;border-color:#22c55e}#mokhtar-middle-timetable-app .practical-lines{display:grid;gap:2px}#mokhtar-middle-timetable-app .practical-line{background:rgba(255,255,255,.65);border-radius:4px;padding:1px 3px;font-size:8.5px;font-weight:800}#mokhtar-middle-timetable-app .pending-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}#mokhtar-middle-timetable-app .pending-item{border:1px solid #fcd34d;background:var(--amber-soft);border-radius:9px;padding:9px;display:flex;justify-content:space-between;gap:8px;align-items:center}#mokhtar-middle-timetable-app .pending-item b{font-size:11.5px}#mokhtar-middle-timetable-app .pending-item small{display:block;color:#92400e;font-size:9.5px}#mokhtar-middle-timetable-app .validation-list{display:grid;gap:7px}#mokhtar-middle-timetable-app .validation{border-radius:8px;padding:8px 10px;font-size:11px;font-weight:700}#mokhtar-middle-timetable-app .validation.ok{background:var(--green-soft);color:#166534;border:1px solid #86efac}#mokhtar-middle-timetable-app .validation.warn{background:var(--amber-soft);color:#92400e;border:1px solid #fcd34d}#mokhtar-middle-timetable-app .validation.bad{background:var(--red-soft);color:#991b1b;border:1px solid #fca5a5}#mokhtar-middle-timetable-app .toast{position:fixed;left:20px;bottom:20px;z-index:200;min-width:250px;max-width:430px;border-radius:10px;padding:11px 14px;color:#fff;font-size:12px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.2);transform:translateY(130%);opacity:0;transition:.25s}#mokhtar-middle-timetable-app .toast.show{transform:translateY(0);opacity:1}#mokhtar-middle-timetable-app .toast.info{background:#1d4ed8}#mokhtar-middle-timetable-app .toast.success{background:#15803d}#mokhtar-middle-timetable-app .toast.warn{background:#b45309}#mokhtar-middle-timetable-app .toast.error{background:#b91c1c}#mokhtar-middle-timetable-app .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}#mokhtar-middle-timetable-app .modal-backdrop.show{display:flex}#mokhtar-middle-timetable-app .modal{background:#fff;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,.25);width:min(560px,96vw);max-height:90vh;overflow:auto}#mokhtar-middle-timetable-app .modal-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}#mokhtar-middle-timetable-app .modal-head h3{margin:0;font-size:15px}#mokhtar-middle-timetable-app .modal-body{padding:16px}#mokhtar-middle-timetable-app .modal-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:7px}#mokhtar-middle-timetable-app .close-x{border:0;background:#f1f5f9;border-radius:7px;width:30px;height:30px;font-weight:900;color:#475569}#mokhtar-middle-timetable-app .no-data{text-align:center;color:var(--muted);padding:24px;font-size:12px}#mokhtar-middle-timetable-app footer{text-align:center;color:#94a3b8;font-size:10.5px;padding:8px 14px 25px}@media(max-width:980px){#mokhtar-middle-timetable-app .guide{grid-template-columns:repeat(2,1fr)}#mokhtar-middle-timetable-app .grid-4,#mokhtar-middle-timetable-app .grid-3{grid-template-columns:repeat(2,1fr)}#mokhtar-middle-timetable-app .stats-grid{grid-template-columns:repeat(3,1fr)}#mokhtar-middle-timetable-app .teacher-row{grid-template-columns:1fr}#mokhtar-middle-timetable-app .hero p{margin:auto}}@media(max-width:620px){#mokhtar-middle-timetable-app main{padding:0 8px}#mokhtar-middle-timetable-app .grid-2,#mokhtar-middle-timetable-app .grid-3,#mokhtar-middle-timetable-app .grid-4{grid-template-columns:1fr}#mokhtar-middle-timetable-app .guide{grid-template-columns:1fr}#mokhtar-middle-timetable-app .stats-grid{grid-template-columns:repeat(2,1fr)}#mokhtar-middle-timetable-app .hero-stat{min-width:70px;padding:8px 12px}#mokhtar-middle-timetable-app .credit-text{text-align:center}#mokhtar-middle-timetable-app .credit-card{flex-direction:column;text-align:center}#mokhtar-middle-timetable-app .card-body{padding:11px}#mokhtar-middle-timetable-app .tab-btn{padding:11px 10px;font-size:11.5px}}@media print{#mokhtar-middle-timetable-app{background:#fff}#mokhtar-middle-timetable-app .hero,#mokhtar-middle-timetable-app .nav,#mokhtar-middle-timetable-app .no-print,#mokhtar-middle-timetable-app .guide,#mokhtar-middle-timetable-app footer{display:none!important}#mokhtar-middle-timetable-app main{margin:0;max-width:none;padding:0}#mokhtar-middle-timetable-app .page{display:none!important}#mokhtar-middle-timetable-app #page-display{display:block!important}#mokhtar-middle-timetable-app .card{box-shadow:none;border:0}#mokhtar-middle-timetable-app .card-head{padding:5px 0}#mokhtar-middle-timetable-app .schedule-wrap{overflow:visible;border:0}#mokhtar-middle-timetable-app .schedule{min-width:0;font-size:8px}#mokhtar-middle-timetable-app .schedule th,#mokhtar-middle-timetable-app .schedule td{height:56px;padding:2px}#mokhtar-middle-timetable-app .activity{min-height:48px;box-shadow:none}#mokhtar-middle-timetable-app .stats-grid,#mokhtar-middle-timetable-app #pendingCard,#mokhtar-middle-timetable-app #validationCard{display:none!important}
+    }
+</style>
+<div id="mokhtar-middle-timetable-app" dir="rtl" lang="ar">
+<header class="hero">
+    <div class="hero-inner">
+      <span class="platform-badge">📡 منصة الأدوات التربوية الرقمية</span>
+      <div class="credit-card">
+        <div class="credit-avatar" aria-label="الأستاذ مختار جعنون"><span aria-hidden="true">م ج</span></div>
+        <div class="credit-text"><b>منجز من قبل الأستاذ مختار جعنون</b><span>للملاحظات أو طلبات التعديل: واتساب 0540402254</span></div>
+      </div>
+      <h1>المختار للجداول المدرسية<br><span class="accent">التعليم المتوسط 2027</span></h1>
+      <p>نسخة مخصصة للمستويات الأربعة، بالتفويج المتبادل في العلوم والفيزياء وحصص الاستدراك المفضلة في الحصتين 7 و8.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b id="heroSections">8</b><span>قسمًا</span></div>
+        <div class="hero-stat"><b id="heroTeachers">0</b><span>أستاذًا</span></div>
+        <div class="hero-stat"><b id="heroSubjects">14</b><span>مادة</span></div>
+        <div class="hero-stat"><b id="heroScheduled">0%</b><span>نسبة الإنجاز</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav no-print">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-page="setup">1. المؤسسة والمستويات</button>
+      <button class="tab-btn" data-page="hours">2. المواقيت والمواد</button>
+      <button class="tab-btn" data-page="teachers">3. الأساتذة والإسناد</button>
+      <button class="tab-btn" data-page="generate">4. التوليد والقيود</button>
+      <button class="tab-btn" data-page="display">5. لوحة العرض</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="guide no-print">
+      <div class="guide-step"><b>1</b><span><strong>اضبط المؤسسة</strong>حدد عدد الأقسام في كل مستوى.</span></div>
+      <div class="guide-step"><b>2</b><span><strong>راجع المواقيت</strong>القيم الرسمية قابلة للتعديل.</span></div>
+      <div class="guide-step"><b>3</b><span><strong>أدخل الأساتذة</strong>ثم وزعهم على الأقسام تلقائيًا أو يدويًا.</span></div>
+      <div class="guide-step"><b>4</b><span><strong>ولّد الجدول</strong>سيحترم التفويج والاستدراك والموارد.</span></div>
+      <div class="guide-step"><b>5</b><span><strong>راجع واطبع</strong>اعرض القسم أو الأستاذ أو القاعة.</span></div>
+    </section>
+
+    <section class="page active" id="page-setup">
+      <div class="card">
+        <div class="card-head"><h2>بيانات المؤسسة وتنظيم الأقسام</h2><span class="pill pill-blue">أربعة مستويات</span></div>
+        <div class="card-body">
+          <div class="grid grid-3">
+            <div class="field"><label>اسم المتوسطة</label><input class="input" id="institutionName" placeholder="متوسطة ..."></div>
+            <div class="field"><label>السنة الدراسية</label><input class="input" id="schoolYear" value="2026-2027"></div>
+            <div class="field"><label>الولاية / البلدية</label><input class="input" id="locationName" placeholder="الولاية - البلدية"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>عدد الأقسام حسب المستوى</h2><button class="btn btn-soft" id="rebuildSectionsBtn">تطبيق وإعادة بناء الأقسام</button></div>
+        <div class="card-body">
+          <div class="grid grid-4" id="levelCards"></div>
+          <div class="note note-amber" style="margin-top:12px">عند تقليل عدد الأقسام تُحذف بيانات الأقسام الزائدة من الجدول الحالي. صدّر نسخة JSON أولًا إذا كنت تريد الاحتفاظ بها.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>الأقسام والقاعات الأصلية</h2><span class="pill pill-green">حفظ تلقائي</span></div>
+        <div class="card-body"><div class="table-wrap"><table class="data-table" id="sectionsTable"></table></div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>مواد اختيارية حسب المؤسسة</h2></div>
+          <div class="card-body">
+            <label class="switch-row"><input type="checkbox" id="optTamazight" checked> تدريس اللغة الأمازيغية</label>
+            <label class="switch-row"><input type="checkbox" id="optArts" checked> تدريس التربية التشكيلية أو الموسيقية</label>
+            <p class="hint">تعطيل المادة يحذف أنشطتها من التوليد دون حذف قيمها من جدول المواقيت.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>المرافق الأساسية</h2></div>
+          <div class="card-body grid grid-2">
+            <div class="field"><label>مخبر العلوم</label><input class="input" id="scienceLab" value="مخبر العلوم"></div>
+            <div class="field"><label>مخبر الفيزياء</label><input class="input" id="physicsLab" value="مخبر الفيزياء"></div>
+            <div class="field"><label>الملعب</label><input class="input" id="sportsField" value="الملعب"></div>
+            <div class="field"><label>قاعة الإعلام الآلي</label><input class="input" id="computerLab" value="قاعة الإعلام الآلي"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-hours">
+      <div class="card">
+        <div class="card-head"><h2>الحجم الساعي الأسبوعي</h2><div class="toolbar"><span class="pill pill-green">مرجع المواقيت الجديدة 2027</span><button class="btn btn-soft" id="restoreHoursBtn">استعادة القيم الرسمية</button></div></div>
+        <div class="card-body">
+          <div class="note note-blue" style="margin-bottom:12px"><b>طريقة الحساب:</b> الحجم الساعي للعلوم والفيزياء يساوي ساعتين للتلميذ: ساعة نظرية وساعة تطبيقية. أثناء التفويج يشغل القسم حصتين متتاليتين، حيث يتبادل الفوجان بين مخبري العلوم والفيزياء.</div>
+          <div class="table-wrap"><table class="data-table" id="hoursTable"></table></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>حصص الاستدراك والأعمال الموجهة</h2><span class="pill pill-amber">الأفضل: 7 أو 8</span></div>
+        <div class="card-body">
+          <div class="note note-amber" style="margin-bottom:12px">وفق الجدول المرجعي فُعّلت ساعة إضافية في العربية وساعة في الرياضيات للسنة الرابعة. يمكنك تفعيلها لبقية المستويات عند حاجة المؤسسة.</div>
+          <div class="table-wrap"><table class="data-table" id="remedialTable"></table></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>ملخص الحجم الساعي للتلميذ</h2></div>
+        <div class="card-body"><div class="grid grid-4" id="hoursSummary"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-teachers">
+      <div class="card">
+        <div class="card-head"><h2>قائمة الأساتذة حسب المادة</h2><button class="btn btn-soft" id="restoreTeachersBtn">استعادة الرموز الافتراضية</button></div>
+        <div class="card-body">
+          <div class="note note-blue" style="margin-bottom:10px">اكتب أسماء أو رموز الأساتذة مفصولة بفاصلة. يحسب البرنامج تعارضات الأستاذ أثناء التوليد.</div>
+          <div id="teachersList"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>إسناد المادة إلى الأقسام</h2><div class="toolbar"><select class="select" id="assignmentSubject" style="width:210px"></select><button class="btn btn-primary" id="autoAssignSubjectBtn">توزيع تلقائي للمادة</button><button class="btn btn-green" id="autoAssignAllBtn">توزيع جميع المواد</button></div></div>
+        <div class="card-body"><div class="table-wrap"><table class="data-table" id="assignmentTable"></table></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-generate">
+      <div class="generator-banner">
+        <div><h2>مولّد استعمال الزمن للتعليم المتوسط</h2><p>يضع التفويج المتبادل أولًا، ثم التربية البدنية والاستدراك، ثم يوزع الحصص النظرية مع منع تعارض القسم والأستاذ والقاعة.</p></div>
+        <div class="toolbar"><button class="btn btn-soft btn-lg" id="validateBtn">فحص البيانات</button><button class="btn btn-green btn-lg" id="generateBtn">توليد جدول جديد</button></div>
+      </div>
+
+      <div class="stats-grid" id="generatorStats"></div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><h2>قواعد التوليد المفعلة</h2></div>
+          <div class="card-body">
+            <label class="switch-row"><input type="checkbox" id="rulePractical" checked> تفويج متبادل للعلوم والفيزياء في حصتين متتاليتين</label>
+            <label class="switch-row"><input type="checkbox" id="ruleLateRemedial" checked> إعطاء الأولوية للحصتين 7 و8 للاستدراك</label>
+            <label class="switch-row"><input type="checkbox" id="ruleLatePE" checked> إعطاء الأولوية للحصتين 7 و8 للتربية البدنية</label>
+            <label class="switch-row"><input type="checkbox" id="ruleNoRepeat" checked> عدم تكرار المادة النظرية للقسم في اليوم نفسه</label>
+            <label class="switch-row"><input type="checkbox" id="ruleMinGaps" checked> تقليل الفراغات داخل يوم القسم</label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>أوقات الحصص</h2></div>
+          <div class="card-body"><div class="grid grid-2" id="periodInputs"></div></div>
+        </div>
+      </div>
+
+      <div class="card" id="validationCard">
+        <div class="card-head"><h2>نتيجة الفحص</h2></div>
+        <div class="card-body"><div id="validationList" class="validation-list"><div class="validation warn">اضغط «فحص البيانات» قبل التوليد.</div></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-display">
+      <div class="card no-print">
+        <div class="card-head">
+          <h2>لوحة العرض والتحرير اليدوي</h2>
+          <div class="toolbar">
+            <select class="select" id="viewType" style="width:120px"><option value="section">قسم</option><option value="teacher">أستاذ</option><option value="room">قاعة</option></select>
+            <select class="select" id="viewTarget" style="width:220px"></select>
+            <button class="btn btn-soft" id="closeModeBtn">غلق / فتح حصة</button>
+            <button class="btn btn-soft" id="printBtn">طباعة</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="note note-blue">يمكن سحب الحصة إلى خانة فارغة في جدول القسم. الحصص العملية أو المزدوجة تنتقل ككتلة واحدة، مع فحص التعارض تلقائيًا. زر «غلق / فتح» يفعّل وضع النقر على الخانات الفارغة.</div>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="displayStats"></div>
+      <div class="card">
+        <div class="card-head"><h2 id="scheduleTitle">لم يتم توليد الجدول بعد</h2><div class="toolbar no-print"><button class="btn btn-soft" id="exportCsvBtn">تصدير CSV</button><button class="btn btn-soft" id="exportJsonBtn">حفظ JSON</button><button class="btn btn-soft" id="importJsonBtn">استيراد JSON</button><input type="file" id="importJsonInput" accept="application/json,.json" hidden></div></div>
+        <div class="card-body"><div id="scheduleContainer" class="no-data">انتقل إلى «التوليد والقيود» ثم أنشئ الجدول.</div></div>
+      </div>
+
+      <div class="card" id="pendingCard">
+        <div class="card-head"><h2>الحصص العالقة</h2><span class="pill pill-amber" id="pendingCount">0</span></div>
+        <div class="card-body"><div id="pendingList" class="no-data">لا توجد حصص عالقة.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>المختار للجداول المدرسية - نسخة التعليم المتوسط 2027 - يعمل محليًا داخل المتصفح</footer>
+  <div class="toast info" id="toast"></div>
+  <div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h3 id="modalTitle">تفاصيل</h3><button class="close-x" id="modalClose">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div>
+</div>
+<script>
+(function(){
+'use strict';
+const APP_ROOT=document.getElementById('mokhtar-middle-timetable-app');
+if(!APP_ROOT){console.error('تعذر تشغيل برنامج التعليم المتوسط: حاوية التطبيق غير موجودة.');return}
+const byId=id=>APP_ROOT.querySelector('#'+id);
+"use strict";
+
+  const DAYS=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس"];
+  const LEVELS=[
+    {id:1,name:"السنة الأولى متوسط",short:"الأولى",code:"1م"},
+    {id:2,name:"السنة الثانية متوسط",short:"الثانية",code:"2م"},
+    {id:3,name:"السنة الثالثة متوسط",short:"الثالثة",code:"3م"},
+    {id:4,name:"السنة الرابعة متوسط",short:"الرابعة",code:"4م"}
+  ];
+  const SUBJECTS=[
+    {id:"arabic",name:"اللغة العربية",short:"عربية",color:"#dbeafe",hours:[5,5,4,5],teachers:["عربية 1","عربية 2"]},
+    {id:"english",name:"اللغة الإنجليزية",short:"إنجليزية",color:"#ede9fe",hours:[3,3,3,3],teachers:["إنجليزية 1","إنجليزية 2"]},
+    {id:"french",name:"اللغة الفرنسية",short:"فرنسية",color:"#fce7f3",hours:[2,2,3,3],teachers:["فرنسية 1","فرنسية 2"]},
+    {id:"tamazight",name:"اللغة الأمازيغية",short:"أمازيغية",color:"#fef3c7",hours:[3,3,3,3],teachers:["أمازيغية 1"] ,optional:"tamazight"},
+    {id:"math",name:"الرياضيات",short:"رياضيات",color:"#cffafe",hours:[4,4,4,5],teachers:["رياضيات 1","رياضيات 2"]},
+    {id:"science",name:"علوم الطبيعة والحياة",short:"علوم",color:"#dcfce7",hours:[2,2,2,2],teachers:["علوم 1","علوم 2"],practical:true},
+    {id:"physics",name:"العلوم الفيزيائية والتكنولوجيا",short:"فيزياء",color:"#e0f2fe",hours:[2,2,2,2],teachers:["فيزياء 1","فيزياء 2"],practical:true},
+    {id:"history",name:"التاريخ",short:"تاريخ",color:"#ffedd5",hours:[1,1,1,1],teachers:["اجتماعيات 1","اجتماعيات 2"]},
+    {id:"geography",name:"الجغرافيا",short:"جغرافيا",color:"#fef9c3",hours:[1,1,1,1],teachers:["اجتماعيات 1","اجتماعيات 2"]},
+    {id:"islamic",name:"التربية الإسلامية",short:"إسلامية",color:"#d1fae5",hours:[1,1,1,1],teachers:["إسلامية 1"]},
+    {id:"civic",name:"التربية المدنية",short:"مدنية",color:"#e2e8f0",hours:[1,1,1,1],teachers:["اجتماعيات 1","اجتماعيات 2"]},
+    {id:"arts",name:"التربية التشكيلية أو الموسيقية",short:"فنية",color:"#fae8ff",hours:[1,1,1,1],teachers:["فنية 1"],optional:"arts"},
+    {id:"pe",name:"التربية البدنية والرياضية",short:"بدنية",color:"#ccfbf1",hours:[2,2,2,2],teachers:["بدنية 1","بدنية 2"],block:2},
+    {id:"computer",name:"المعلوماتية",short:"إعلام آلي",color:"#e0e7ff",hours:[1,1,1,1],teachers:["إعلام آلي 1"]}
+  ];
+  const DEFAULT_PERIODS=["08:00-09:00","09:00-10:00","10:00-11:00","11:00-12:00","13:00-14:00","14:00-15:00","15:00-16:00","16:00-17:00"];
+  const STORAGE_KEY="mokhtar_middle_school_2027_v1";
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const subjectById=id=>SUBJECTS.find(s=>s.id===id);
+  const levelById=id=>LEVELS.find(l=>l.id===Number(id));
+  const esc=value=>String(value??"").replace(/[&<>\"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[ch]));
+  const uid=()=>"a"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+
+  function defaultState(){
+    const hours={};LEVELS.forEach((l,li)=>{hours[l.id]={};SUBJECTS.forEach(s=>hours[l.id][s.id]=s.hours[li]);});
+    const teachers={};SUBJECTS.forEach(s=>teachers[s.id]=[...s.teachers]);
+    return {
+      version:1,institution:"",schoolYear:"2026-2027",location:"",
+      levelCounts:{1:2,2:2,3:2,4:2},sections:[],
+      options:{tamazight:true,arts:true},
+      facilities:{scienceLab:"مخبر العلوم",physicsLab:"مخبر الفيزياء",sportsField:"الملعب",computerLab:"قاعة الإعلام الآلي"},
+      hours,remedial:{1:{arabic:0,math:0},2:{arabic:0,math:0},3:{arabic:0,math:0},4:{arabic:1,math:1}},
+      teachers,assignments:{},periods:[...DEFAULT_PERIODS],
+      rules:{practical:true,lateRemedial:true,latePE:true,noRepeat:true,minGaps:true},
+      schedule:{},pending:[],closed:{},generatedAt:null
+    };
+  }
+  let state=defaultState();
+  let closeMode=false;
+  let selectedPendingId=null;
+  let dragInfo=null;
+
+  function normalizeState(raw){
+    const d=defaultState(),s={...d,...raw};
+    s.levelCounts={...d.levelCounts,...(raw?.levelCounts||{})};s.options={...d.options,...(raw?.options||{})};s.facilities={...d.facilities,...(raw?.facilities||{})};s.rules={...d.rules,...(raw?.rules||{})};
+    s.hours=raw?.hours||d.hours;s.remedial=raw?.remedial||d.remedial;s.teachers=raw?.teachers||d.teachers;s.assignments=raw?.assignments||{};s.schedule=raw?.schedule||{};s.pending=raw?.pending||[];s.closed=raw?.closed||{};s.periods=Array.isArray(raw?.periods)&&raw.periods.length===8?raw.periods:d.periods;
+    SUBJECTS.forEach(sub=>{if(!Array.isArray(s.teachers[sub.id]))s.teachers[sub.id]=[...sub.teachers];});
+    LEVELS.forEach((l,li)=>{s.hours[l.id]=s.hours[l.id]||{};SUBJECTS.forEach(sub=>{if(s.hours[l.id][sub.id]===undefined)s.hours[l.id][sub.id]=sub.hours[li];});s.remedial[l.id]={...d.remedial[l.id],...(s.remedial[l.id]||{})};});
+    return s;
+  }
+
+  function isSubjectActive(sub){return !sub.optional||state.options[sub.optional]!==false;}
+  function activeSubjects(){return SUBJECTS.filter(isSubjectActive);}
+  function sectionRoom(sec){return sec.room||("قاعة "+sec.id);}
+  function makeSections(){
+    const old=new Map((state.sections||[]).map(s=>[s.id,s]));const next=[];
+    LEVELS.forEach(level=>{const count=Math.max(1,Math.min(12,Number(state.levelCounts[level.id])||1));state.levelCounts[level.id]=count;for(let i=1;i<=count;i++){const id=level.code+i;next.push({...old.get(id),id,label:id,level:level.id,room:old.get(id)?.room||("قاعة "+id),students:Number(old.get(id)?.students)||30});}});
+    const valid=new Set(next.map(s=>s.id));
+    Object.keys(state.assignments||{}).forEach(id=>{if(!valid.has(id))delete state.assignments[id]});Object.keys(state.schedule||{}).forEach(id=>{if(!valid.has(id))delete state.schedule[id]});Object.keys(state.closed||{}).forEach(id=>{if(!valid.has(id))delete state.closed[id]});
+    state.sections=next;ensureAssignments();ensureScheduleShape();
+  }
+
+  function ensureAssignments(){
+    state.assignments=state.assignments||{};
+    state.sections.forEach((sec,si)=>{state.assignments[sec.id]=state.assignments[sec.id]||{};SUBJECTS.forEach(sub=>{const list=state.teachers[sub.id]||[];const current=state.assignments[sec.id][sub.id];if(!list.includes(current))state.assignments[sec.id][sub.id]=list.length?list[si%list.length]:"";});});
+  }
+  function blankGrid(){return Array.from({length:5},()=>Array(8).fill(null));}
+  function ensureScheduleShape(){
+    state.schedule=state.schedule||{};state.closed=state.closed||{};
+    state.sections.forEach(sec=>{if(!Array.isArray(state.schedule[sec.id])||state.schedule[sec.id].length!==5)state.schedule[sec.id]=blankGrid();else state.schedule[sec.id]=state.schedule[sec.id].map(row=>Array.isArray(row)?Array.from({length:8},(_,i)=>row[i]||null):Array(8).fill(null));state.closed[sec.id]=state.closed[sec.id]||{};});
+  }
+
+  function saveLocal(silent=true){
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));if(!silent)toast("تم حفظ البيانات داخل المتصفح","success");}catch(e){if(!silent)toast("تعذر الحفظ المحلي","error");}
+  }
+  function loadLocal(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)state=normalizeState(JSON.parse(raw));}catch(e){state=defaultState();}}
+
+  function toast(message,type="info"){
+    const el=byId("toast");el.textContent=message;el.className="toast "+type+" show";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),3200);
+  }
+  function showModal(title,body,foot=""){
+    byId("modalTitle").textContent=title;byId("modalBody").innerHTML=body;byId("modalFoot").innerHTML=foot;byId("modal").classList.add("show");
+  }
+  function closeModal(){byId("modal").classList.remove("show")}
+
+  function switchPage(name){
+    APP_ROOT.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+name));APP_ROOT.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+    if(name==="hours")renderHours();if(name==="teachers")renderTeachers();if(name==="generate")renderGenerator();if(name==="display")renderDisplay();window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function renderSetup(){
+    byId("institutionName").value=state.institution;byId("schoolYear").value=state.schoolYear;byId("locationName").value=state.location;
+    byId("optTamazight").checked=state.options.tamazight;byId("optArts").checked=state.options.arts;
+    byId("scienceLab").value=state.facilities.scienceLab;byId("physicsLab").value=state.facilities.physicsLab;byId("sportsField").value=state.facilities.sportsField;byId("computerLab").value=state.facilities.computerLab;
+    byId("levelCards").innerHTML=LEVELS.map(l=>`<div class="level-card"><span class="level-chip">${l.code}</span><h3>${l.name}</h3><div class="field"><label>عدد الأقسام</label><input class="input level-count" type="number" min="1" max="12" data-level="${l.id}" value="${state.levelCounts[l.id]}"></div><div class="hint" style="margin-top:7px">${state.sections.filter(s=>s.level===l.id).map(s=>s.id).join(" - ")}</div></div>`).join("");
+    byId("sectionsTable").innerHTML=`<thead><tr><th>القسم</th><th>المستوى</th><th>عدد التلاميذ</th><th>القاعة الأصلية</th></tr></thead><tbody>${state.sections.map(sec=>`<tr><td>${sec.id}</td><td>${levelById(sec.level).name}</td><td><input class="hours-input section-students" type="number" min="1" max="60" data-section="${sec.id}" value="${sec.students}"></td><td><input class="input section-room" data-section="${sec.id}" value="${esc(sec.room)}"></td></tr>`).join("")}</tbody>`;
+    APP_ROOT.querySelectorAll(".section-students").forEach(inp=>inp.onchange=()=>{const sec=state.sections.find(s=>s.id===inp.dataset.section);if(sec)sec.students=Math.max(1,Number(inp.value)||30);saveLocal();});
+    APP_ROOT.querySelectorAll(".section-room").forEach(inp=>inp.onchange=()=>{const sec=state.sections.find(s=>s.id===inp.dataset.section);if(sec){sec.room=inp.value.trim()||("قاعة "+sec.id);state.schedule={};state.pending=[];ensureScheduleShape();saveLocal();}});
+    updateHero();
+  }
+
+  function renderHours(){
+    let html=`<thead><tr><th>المادة</th>${LEVELS.map(l=>`<th>${l.short}</th>`).join("")}<th>ملاحظة</th></tr></thead><tbody>`;
+    SUBJECTS.forEach(sub=>{html+=`<tr><td><span class="subject-dot" style="background:${sub.color}"></span>${sub.name}${sub.optional?` <span class="pill pill-amber">اختيارية</span>`:""}</td>${LEVELS.map(l=>`<td><input class="hours-input" type="number" min="0" max="12" step="1" data-level="${l.id}" data-subject="${sub.id}" value="${Number(state.hours[l.id][sub.id])||0}"></td>`).join("")}<td>${sub.practical?"1سا نظري + 1سا عملي لكل تلميذ":sub.id==="pe"?"حصة مزدوجة مفضلة":""}</td></tr>`;});
+    html+="</tbody>";byId("hoursTable").innerHTML=html;
+    APP_ROOT.querySelectorAll(".hours-input").forEach(inp=>inp.onchange=()=>{state.hours[inp.dataset.level][inp.dataset.subject]=Math.max(0,Number(inp.value)||0);state.schedule={};state.pending=[];renderHoursSummary();saveLocal();updateHero();});
+    byId("remedialTable").innerHTML=`<thead><tr><th>المستوى</th><th>استدراك اللغة العربية</th><th>استدراك الرياضيات</th><th>الأولوية الزمنية</th></tr></thead><tbody>${LEVELS.map(l=>`<tr><td>${l.name}</td><td><input class="hours-input remedial-input" type="number" min="0" max="2" data-level="${l.id}" data-subject="arabic" value="${state.remedial[l.id].arabic}"> سا</td><td><input class="hours-input remedial-input" type="number" min="0" max="2" data-level="${l.id}" data-subject="math" value="${state.remedial[l.id].math}"> سا</td><td><span class="pill pill-amber">الحصتان 7 و8</span></td></tr>`).join("")}</tbody>`;
+    APP_ROOT.querySelectorAll(".remedial-input").forEach(inp=>inp.onchange=()=>{state.remedial[inp.dataset.level][inp.dataset.subject]=Math.max(0,Number(inp.value)||0);state.schedule={};state.pending=[];renderHoursSummary();saveLocal();});
+    renderHoursSummary();
+  }
+
+  function weeklyStudentHours(level){
+    let total=0;activeSubjects().forEach(sub=>total+=Number(state.hours[level][sub.id])||0);total+=(Number(state.remedial[level].arabic)||0)+(Number(state.remedial[level].math)||0);return total;
+  }
+  function renderHoursSummary(){
+    byId("hoursSummary").innerHTML=LEVELS.map(l=>`<div class="level-card"><span class="level-chip">${l.code}</span><h3>${l.name}</h3><div style="font-size:26px;font-weight:900;color:var(--blue)">${weeklyStudentHours(l.id)} <small style="font-size:11px;color:var(--muted)">سا/أسبوع</small></div><div class="hint">يشمل الاستدراك المفعّل</div></div>`).join("");
+  }
+
+  function teacherCount(){return new Set(Object.values(state.teachers).flat().filter(Boolean)).size}
+  function renderTeachers(){
+    const list=byId("teachersList");list.innerHTML=SUBJECTS.map(sub=>`<div class="teacher-row"><div class="teacher-name"><span class="subject-dot" style="background:${sub.color}"></span>${sub.name}</div><input class="input teacher-input" data-subject="${sub.id}" value="${esc((state.teachers[sub.id]||[]).join("، "))}" placeholder="أستاذ 1، أستاذ 2"><button class="btn btn-soft distribute-one" data-subject="${sub.id}">توزيع</button></div>`).join("");
+    list.querySelectorAll(".teacher-input").forEach(inp=>inp.onchange=()=>{const values=inp.value.split(/[,،\n]+/).map(x=>x.trim()).filter(Boolean);state.teachers[inp.dataset.subject]=[...new Set(values)];ensureAssignments();renderAssignmentTable();saveLocal();updateHero();});
+    list.querySelectorAll(".distribute-one").forEach(btn=>btn.onclick=()=>{autoAssignSubject(btn.dataset.subject);renderAssignmentTable();toast("تم توزيع المادة على الأقسام","success")});
+    const subjectSelect=byId("assignmentSubject");const current=subjectSelect.value||SUBJECTS[0].id;subjectSelect.innerHTML=SUBJECTS.map(s=>`<option value="${s.id}" ${s.id===current?"selected":""}>${s.name}</option>`).join("");subjectSelect.onchange=renderAssignmentTable;renderAssignmentTable();
+  }
+  function autoAssignSubject(subjectId){const list=state.teachers[subjectId]||[];state.sections.forEach((sec,i)=>{state.assignments[sec.id]=state.assignments[sec.id]||{};state.assignments[sec.id][subjectId]=list.length?list[i%list.length]:"";});state.schedule={};state.pending=[];saveLocal();}
+  function autoAssignAll(){SUBJECTS.forEach(s=>autoAssignSubject(s.id));renderAssignmentTable();updateHero();toast("تم توزيع جميع المواد بالتناوب","success")}
+  function renderAssignmentTable(){
+    const subjectId=byId("assignmentSubject").value||SUBJECTS[0].id,list=state.teachers[subjectId]||[];
+    byId("assignmentTable").innerHTML=`<thead><tr><th>القسم</th><th>المستوى</th><th>الأستاذ</th><th>الحجم الساعي</th></tr></thead><tbody>${state.sections.map(sec=>`<tr><td>${sec.id}</td><td>${levelById(sec.level).name}</td><td><select class="assignment-select" data-section="${sec.id}" data-subject="${subjectId}"><option value="">- غير مسند -</option>${list.map(t=>`<option value="${esc(t)}" ${state.assignments[sec.id]?.[subjectId]===t?"selected":""}>${esc(t)}</option>`).join("")}</select></td><td>${state.hours[sec.level][subjectId]||0} سا</td></tr>`).join("")}</tbody>`;
+    APP_ROOT.querySelectorAll(".assignment-select").forEach(sel=>sel.onchange=()=>{state.assignments[sel.dataset.section][sel.dataset.subject]=sel.value;state.schedule={};state.pending=[];saveLocal();});
+  }
+
+  function renderPeriods(){byId("periodInputs").innerHTML=state.periods.map((p,i)=>`<div class="field"><label>الحصة ${i+1}</label><input class="input period-input" data-index="${i}" value="${esc(p)}" dir="ltr"></div>`).join("");APP_ROOT.querySelectorAll(".period-input").forEach(inp=>inp.onchange=()=>{state.periods[Number(inp.dataset.index)]=inp.value.trim()||DEFAULT_PERIODS[Number(inp.dataset.index)];saveLocal();});}
+  function renderGenerator(){
+    byId("rulePractical").checked=state.rules.practical;byId("ruleLateRemedial").checked=state.rules.lateRemedial;byId("ruleLatePE").checked=state.rules.latePE;byId("ruleNoRepeat").checked=state.rules.noRepeat;byId("ruleMinGaps").checked=state.rules.minGaps;renderPeriods();renderGeneratorStats();
+  }
+  function renderGeneratorStats(){
+    const built=buildActivities(),scheduled=countScheduledActivities(),expected=built.length,pending=state.pending?.length||0;
+    byId("generatorStats").innerHTML=[["الأقسام",state.sections.length],["الأنشطة المطلوبة",expected],["الأنشطة المجدولة",scheduled],["الحصص العالقة",pending],["المخابر العملية",2]].map(([l,n])=>`<div class="metric"><b>${n}</b><span>${l}</span></div>`).join("");
+  }
+
+  function validateData(show=true){
+    const issues=[];let missing=0;
+    state.sections.forEach(sec=>activeSubjects().forEach(sub=>{if((Number(state.hours[sec.level][sub.id])||0)>0&&!state.assignments[sec.id]?.[sub.id]){missing++;issues.push({type:"bad",text:`لا يوجد أستاذ لمادة ${sub.name} في القسم ${sec.id}.`});}}));
+    state.sections.forEach(sec=>{const pt=teacherFor(sec.id,"physics"),st=teacherFor(sec.id,"science");if(state.rules.practical&&pt&&st&&pt===st)issues.push({type:"bad",text:`الأستاذ نفسه مسند للعلوم والفيزياء في ${sec.id}، ولا يمكنه تأطير الفوجين في الوقت نفسه.`});});
+    if(state.rules.practical&&(!state.facilities.physicsLab.trim()||!state.facilities.scienceLab.trim()))issues.push({type:"bad",text:"يجب تحديد مخبري الفيزياء والعلوم لتطبيق التفويج."});
+    LEVELS.forEach(l=>{const h=weeklyStudentHours(l.id);if(h>40)issues.push({type:"bad",text:`الحجم الساعي للسنة ${l.short} يساوي ${h} ساعة ويتجاوز سعة الأسبوع.`});else if(h>34)issues.push({type:"warn",text:`الحجم الساعي للسنة ${l.short} مرتفع (${h} ساعة).`});});
+    const duplicateTeachers=[];Object.entries(state.teachers).forEach(([sid,list])=>{if(list.length!==new Set(list).size)duplicateTeachers.push(subjectById(sid).name)});if(duplicateTeachers.length)issues.push({type:"warn",text:"توجد أسماء أساتذة مكررة في: "+duplicateTeachers.join("، ")});
+    if(!issues.length)issues.push({type:"ok",text:"البيانات جاهزة للتوليد: الأقسام والأساتذة والمرافق مضبوطة."});
+    else if(!issues.some(i=>i.type==="bad"))issues.unshift({type:"ok",text:"لا توجد أخطاء مانعة، ويمكن بدء التوليد."});
+    if(show){byId("validationList").innerHTML=issues.slice(0,20).map(i=>`<div class="validation ${i.type}">${esc(i.text)}</div>`).join("")+(issues.length>20?`<div class="validation warn">و${issues.length-20} ملاحظة إضافية.</div>`:"");}
+    return {ok:!issues.some(i=>i.type==="bad"),issues,missing};
+  }
+
+  function teacherFor(secId,subjectId){return state.assignments[secId]?.[subjectId]||""}
+  function theoryHours(sec,sub){let h=Math.max(0,Number(state.hours[sec.level][sub.id])||0);if(state.rules.practical&&sub.practical&&h>0)h=Math.max(0,h-1);if(sub.id==="pe")return 0;return h;}
+  function buildActivities(){
+    const out=[];
+    state.sections.forEach(sec=>{
+      if(state.rules.practical&&isSubjectActive(subjectById("science"))&&isSubjectActive(subjectById("physics"))&&state.hours[sec.level].science>0&&state.hours[sec.level].physics>0){
+        const pt=teacherFor(sec.id,"physics"),st=teacherFor(sec.id,"science");
+        out.push({activityId:uid(),sectionId:sec.id,level:sec.level,kind:"practical",duration:2,subjectId:"practical",subjectName:"تفويج العلوم والفيزياء",short:"علوم / فيزياء عملي",teachers:[pt,st].filter(Boolean),rooms:[state.facilities.physicsLab,state.facilities.scienceLab].filter(Boolean),teacherLabels:{[pt]:["فيزياء عملي - الفوج 1","فيزياء عملي - الفوج 2"],[st]:["علوم عملي - الفوج 2","علوم عملي - الفوج 1"]},roomLabels:{[state.facilities.physicsLab]:["فيزياء - الفوج 1","فيزياء - الفوج 2"],[state.facilities.scienceLab]:["علوم - الفوج 2","علوم - الفوج 1"]},priority:100});
+      }
+      activeSubjects().forEach(sub=>{
+        if(sub.id==="pe"){
+          if((Number(state.hours[sec.level].pe)||0)>0)out.push({activityId:uid(),sectionId:sec.id,level:sec.level,kind:"pe",duration:Math.min(2,Number(state.hours[sec.level].pe)||2),subjectId:"pe",subjectName:sub.name,short:sub.short,teachers:[teacherFor(sec.id,"pe")].filter(Boolean),rooms:[state.facilities.sportsField].filter(Boolean),priority:80});
+          const extra=Math.max(0,(Number(state.hours[sec.level].pe)||0)-2);for(let i=0;i<extra;i++)out.push(singleActivity(sec,sub,"theory"));
+          return;
+        }
+        const count=theoryHours(sec,sub);for(let i=0;i<count;i++)out.push(singleActivity(sec,sub,"theory"));
+      });
+      ["arabic","math"].forEach(sid=>{const count=Math.max(0,Number(state.remedial[sec.level][sid])||0);for(let i=0;i<count;i++){const sub=subjectById(sid);out.push({...singleActivity(sec,sub,"remedial"),subjectName:"استدراك "+sub.name,short:"استدراك "+sub.short,priority:90});}});
+    });
+    return out;
+  }
+  function singleActivity(sec,sub,kind){
+    let room=sectionRoom(sec);if(sub.id==="computer")room=state.facilities.computerLab||room;
+    return {activityId:uid(),sectionId:sec.id,level:sec.level,kind,duration:1,subjectId:sub.id,subjectName:sub.name,short:sub.short,teachers:[teacherFor(sec.id,sub.id)].filter(Boolean),rooms:[room].filter(Boolean),priority:kind==="remedial"?90:40,color:sub.color};
+  }
+
+  function fixedActivityKeys(){
+    const keys=[];state.sections.forEach(sec=>{for(let d=0;d<5;d++)for(let p=0;p<8;p++){const item=state.schedule?.[sec.id]?.[d]?.[p];if(item&&item.offset===0)keys.push(activitySignature(item));}});return keys;
+  }
+  function activitySignature(a){return [a.sectionId,a.kind,a.subjectId,a.instance||0].join("|")}
+  function emptySchedule(){const schedule={};state.sections.forEach(sec=>schedule[sec.id]=blankGrid());return schedule}
+  function isClosed(sectionId,day,period){return Boolean(state.closed?.[sectionId]?.[day]?.includes(period))}
+
+  function allCells(schedule){
+    const result=[];Object.entries(schedule).forEach(([sectionId,grid])=>grid.forEach((row,d)=>row.forEach((item,p)=>{if(item)result.push({sectionId,day:d,period:p,item})})));return result;
+  }
+  // فهرس إشغال (الأساتذة/القاعات لكل يوم-حصة، وحمل كل أستاذ في اليوم) يُبنى مرة واحدة لكل محاولة توليد
+  // بدل مسح كامل الجدول (allCells) عند كل فحص توفر — وهو ما كان يجعل التوليد بطيئًا جدًا مع تزايد عدد الأقسام.
+  function buildOccupancy(){
+    return {
+      teacherAt:Array.from({length:5},()=>Array.from({length:8},()=>new Set())),
+      roomAt:Array.from({length:5},()=>Array.from({length:8},()=>new Set())),
+      teacherDayCount:Object.create(null)
+    };
+  }
+  function occRegister(occ,activity,day,start){
+    for(let o=0;o<activity.duration;o++){
+      const p=start+o;
+      (activity.teachers||[]).forEach(t=>occ.teacherAt[day][p].add(t));
+      (activity.rooms||[]).forEach(r=>occ.roomAt[day][p].add(r));
+    }
+    (activity.teachers||[]).forEach(t=>{const k=t+"|"+day;occ.teacherDayCount[k]=(occ.teacherDayCount[k]||0)+1;});
+  }
+  function resourceAvailable(schedule,activity,day,start,ignoreId=null){
+    if(start<0||start+activity.duration>8)return false;
+    if(activity.kind==="theory"&&state.rules.noRepeat&&schedule[activity.sectionId][day].some(item=>item&&item.activityId!==ignoreId&&item.kind==="theory"&&item.subjectId===activity.subjectId))return false;
+    for(let offset=0;offset<activity.duration;offset++){
+      const p=start+offset;if(isClosed(activity.sectionId,day,p))return false;
+      const own=schedule[activity.sectionId]?.[day]?.[p];if(own&&own.activityId!==ignoreId)return false;
+      for(const cell of allCells(schedule)){
+        if(cell.day!==day||cell.period!==p||cell.item.activityId===ignoreId)continue;
+        if((cell.item.teachers||[]).some(t=>(activity.teachers||[]).includes(t)))return false;
+        if((cell.item.rooms||[]).some(r=>(activity.rooms||[]).includes(r)))return false;
+      }
+    }
+    return true;
+  }
+  // نسخة سريعة تُستعمل فقط أثناء محاولات التوليد (لا تتعامل مع ignoreId لأن كل نشاط يُوضع مرة واحدة).
+  function resourceAvailableOcc(schedule,occ,activity,day,start){
+    if(start<0||start+activity.duration>8)return false;
+    if(activity.kind==="theory"&&state.rules.noRepeat&&schedule[activity.sectionId][day].some(item=>item&&item.kind==="theory"&&item.subjectId===activity.subjectId))return false;
+    const teachers=activity.teachers||[],rooms=activity.rooms||[];
+    for(let offset=0;offset<activity.duration;offset++){
+      const p=start+offset;if(isClosed(activity.sectionId,day,p))return false;
+      if(schedule[activity.sectionId]?.[day]?.[p])return false;
+      const teacherSet=occ.teacherAt[day][p],roomSet=occ.roomAt[day][p];
+      if(teachers.some(t=>teacherSet.has(t)))return false;
+      if(rooms.some(r=>roomSet.has(r)))return false;
+    }
+    return true;
+  }
+  function daySubjectCount(schedule,activity,day){return schedule[activity.sectionId][day].filter(i=>i&&i.subjectId===activity.subjectId).length}
+  function dayLoad(schedule,sectionId,day){return schedule[sectionId][day].filter(Boolean).length}
+  function dayGapCount(row){const used=row.map(Boolean);const first=used.indexOf(true),last=used.lastIndexOf(true);if(first<0)return 0;let gaps=0;for(let i=first;i<=last;i++)if(!used[i])gaps++;return gaps}
+  function teacherDayLoad(schedule,teachers,day){let n=0;allCells(schedule).forEach(c=>{if(c.day===day&&(c.item.teachers||[]).some(t=>teachers.includes(t)))n++});return n}
+  function teacherDayLoadOcc(occ,teachers,day){let n=0;(teachers||[]).forEach(t=>{n+=occ.teacherDayCount[t+"|"+day]||0;});return n}
+
+  function candidateStarts(activity){
+    if(activity.duration===2&&activity.kind==="practical")return [2,4,6,0];
+    if(activity.duration===2&&activity.kind==="pe")return state.rules.latePE?[6,4,2,0]:[0,2,4,6];
+    if(activity.kind==="remedial")return state.rules.lateRemedial?[6,7,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7];
+    return [0,1,2,3,4,5,6,7];
+  }
+  function candidateScore(schedule,activity,day,start,randomness,occ){
+    let score=0;const oldGaps=dayGapCount(schedule[activity.sectionId][day]);const row=[...schedule[activity.sectionId][day]];for(let o=0;o<activity.duration;o++)row[start+o]={};const newGaps=dayGapCount(row);
+    const teacherLoad=occ?teacherDayLoadOcc(occ,activity.teachers||[],day):teacherDayLoad(schedule,activity.teachers||[],day);
+    score+=dayLoad(schedule,activity.sectionId,day)*3;score+=(newGaps-oldGaps)*(state.rules.minGaps?26:5);score+=teacherLoad*2;
+    if(activity.kind==="theory"){
+      const same=daySubjectCount(schedule,activity,day);if(same&&state.rules.noRepeat)score+=300;else score+=same*30;
+      score+=start*1.8;if(start>=6)score+=14;
+      const prev=start>0?schedule[activity.sectionId][day][start-1]:null,next=start<7?schedule[activity.sectionId][day][start+1]:null;if(prev?.subjectId===activity.subjectId||next?.subjectId===activity.subjectId)score+=25;
+    }
+    if(activity.kind==="remedial")score+=(start>=6?0:55)+(7-start)*.5;
+    if(activity.kind==="pe"&&state.rules.latePE)score+=start===6?0:start===4?15:start===2?30:45;
+    if(activity.kind==="practical")score+=start===2?0:start===4?4:start===6?16:20;
+    score+=randomness*Math.random();return score;
+  }
+  function makeCell(activity,offset){
+    const sub=subjectById(activity.subjectId);return {...clone(activity),offset,color:activity.color||sub?.color||"#e2e8f0"};
+  }
+  function placeActivity(schedule,activity,day,start){for(let o=0;o<activity.duration;o++)schedule[activity.sectionId][day][start+o]=makeCell(activity,o);return true}
+  function removeActivity(schedule,activityId){let found=null;Object.entries(schedule).forEach(([sectionId,grid])=>grid.forEach((row,d)=>row.forEach((item,p)=>{if(item?.activityId===activityId){found=found||{activity:clone(item),day:d,start:p-item.offset};row[p]=null;}})));return found}
+
+  function scheduleAttempt(activities,randomness=4){
+    const schedule=emptySchedule(),pending=[],occ=buildOccupancy();
+    const ordered=[...activities].sort((a,b)=>b.priority-a.priority||b.duration-a.duration||Math.random()-.5);
+    ordered.forEach(activity=>{
+      const candidates=[];for(let d=0;d<5;d++)for(const p of candidateStarts(activity)){if(resourceAvailableOcc(schedule,occ,activity,d,p))candidates.push({d,p,score:candidateScore(schedule,activity,d,p,randomness,occ)});}
+      candidates.sort((a,b)=>a.score-b.score);
+      if(candidates.length){placeActivity(schedule,activity,candidates[0].d,candidates[0].p);occRegister(occ,activity,candidates[0].d,candidates[0].p);}
+      else pending.push(activity);
+    });
+    const cells=allCells(schedule),gaps=state.sections.reduce((sum,s)=>sum+schedule[s.id].reduce((n,row)=>n+dayGapCount(row),0),0),lateTheory=cells.filter(c=>c.item.kind==="theory"&&c.period>=6).length;
+    return {schedule,pending,score:pending.length*100000+gaps*80+lateTheory*5};
+  }
+
+  function generateSchedule(){
+    pullRuleValues();ensureAssignments();ensureScheduleShape();const check=validateData(true);if(!check.ok){toast("أكمل الإسناد والبيانات قبل التوليد","error");return;}
+    const activities=buildActivities();let best=null;
+    for(let i=0;i<80;i++){const result=scheduleAttempt(activities,3+i/25);if(!best||result.score<best.score)best=result;if(best.pending.length===0&&best.score===0)break;}
+    state.schedule=best.schedule;state.pending=best.pending;state.generatedAt=new Date().toISOString();saveLocal();renderGeneratorStats();updateHero();renderDisplay();
+    if(best.pending.length)toast(`تم التوليد مع ${best.pending.length} حصة عالقة`,`warn`);else toast("تم توليد الجدول بنجاح دون تعارضات","success");switchPage("display");
+  }
+
+  function countScheduledActivities(){const ids=new Set();allCells(state.schedule||{}).forEach(c=>ids.add(c.item.activityId));return ids.size}
+  function expectedActivityCount(){return buildActivities().length}
+  function completionPercent(){const total=countScheduledActivities()+(state.pending?.length||0);return total?Math.round(countScheduledActivities()/total*100):0}
+  function updateHero(){byId("heroSections").textContent=state.sections.length;byId("heroTeachers").textContent=teacherCount();byId("heroSubjects").textContent=activeSubjects().length;byId("heroScheduled").textContent=completionPercent()+"%";}
+
+  function pullRuleValues(){
+    state.rules.practical=byId("rulePractical").checked;state.rules.lateRemedial=byId("ruleLateRemedial").checked;state.rules.latePE=byId("ruleLatePE").checked;state.rules.noRepeat=byId("ruleNoRepeat").checked;state.rules.minGaps=byId("ruleMinGaps").checked;saveLocal();
+  }
+
+  function viewTargets(type){
+    if(type==="section")return state.sections.map(s=>({id:s.id,label:s.id+" - "+levelById(s.level).name}));
+    if(type==="teacher")return [...new Set(Object.values(state.teachers).flat().filter(Boolean))].sort().map(t=>({id:t,label:t}));
+    const rooms=new Set(state.sections.map(sectionRoom));Object.values(state.facilities).forEach(r=>r&&rooms.add(r));return [...rooms].sort().map(r=>({id:r,label:r}));
+  }
+  function updateViewTargets(){const type=byId("viewType").value,select=byId("viewTarget"),old=select.value,targets=viewTargets(type);select.innerHTML=targets.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");if(targets.some(t=>t.id===old))select.value=old;renderSchedule();}
+
+  function getViewCell(type,target,day,period){
+    if(type==="section")return state.schedule?.[target]?.[day]?.[period]||null;
+    for(const sec of state.sections){const item=state.schedule?.[sec.id]?.[day]?.[period];if(!item)continue;if(type==="teacher"&&(item.teachers||[]).includes(target))return {...item,viewLabel:teacherCellLabel(item,target),originSection:sec.id};if(type==="room"&&(item.rooms||[]).includes(target))return {...item,viewLabel:roomCellLabel(item,target),originSection:sec.id};}return null;
+  }
+  function teacherCellLabel(item,teacher){if(item.kind==="practical")return item.teacherLabels?.[teacher]?.[item.offset]||item.short;return item.short}
+  function roomCellLabel(item,room){if(item.kind==="practical")return item.roomLabels?.[room]?.[item.offset]||item.short;return item.short}
+  function itemDetails(item,type,target){
+    const label=item.viewLabel||item.short,teacher=(item.teachers||[]).join(" + ")||"غير مسند",room=(item.rooms||[]).join(" + ")||"-";
+    if(type==="section")return {title:label,line1:teacher,line2:item.kind==="practical"?"تبادل الفوجين بين المخبرين":room};
+    return {title:label,line1:item.sectionId,line2:type==="teacher"?room:teacher};
+  }
+  function renderActivity(item,type,target){
+    const d=itemDetails(item,type,target),classes=["activity",item.kind].filter(Boolean).join(" ");
+    if(item.kind==="practical"&&type==="section"){
+      const first=item.offset===0?["ف1: فيزياء - ف2: علوم","ف1: علوم - ف2: فيزياء"]:["ف1: علوم - ف2: فيزياء","ف1: فيزياء - ف2: علوم"];
+      return `<div class="${classes}" draggable="true" data-activity="${item.activityId}" data-offset="${item.offset}"><span class="kind">عملي متبادل ${item.offset+1}/2</span><strong>علوم / فيزياء</strong><div class="practical-lines"><span class="practical-line">${first[0]}</span></div><small>${esc((item.teachers||[]).join(" + "))}</small></div>`;
+    }
+    return `<div class="${classes}" draggable="${type==="section"}" data-activity="${item.activityId}" data-offset="${item.offset}"><span class="kind">${item.kind==="remedial"?"استدراك":item.kind==="pe"?"حصة مزدوجة":item.kind==="practical"?"عملي":"نظري"}</span><strong>${esc(d.title)}</strong><small>${esc(d.line1)}</small><small>${esc(d.line2)}</small></div>`;
+  }
+
+  function renderSchedule(){
+    ensureScheduleShape();const type=byId("viewType").value,target=byId("viewTarget").value,container=byId("scheduleContainer");
+    if(!target||!countScheduledActivities()){container.className="no-data";container.innerHTML="لم يتم توليد الجدول بعد.";byId("scheduleTitle").textContent="لم يتم توليد الجدول بعد";return;}
+    container.className="schedule-wrap";byId("scheduleTitle").textContent=(type==="section"?"جدول القسم ":type==="teacher"?"جدول الأستاذ ":"جدول القاعة ")+target;
+    let html=`<table class="schedule"><thead><tr><th class="period-col">الحصة</th>${DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>`;
+    for(let p=0;p<8;p++){html+=`<tr><td class="period-col">الحصة ${p+1}<small>${esc(state.periods[p])}</small></td>`;for(let d=0;d<5;d++){const item=getViewCell(type,target,d,p),closed=type==="section"&&isClosed(target,d,p);html+=`<td class="slot ${item?"":"empty"} ${closed?"closed":""}" data-section="${type==="section"?target:""}" data-day="${d}" data-period="${p}">${item?renderActivity(item,type,target):closed?"مغلقة":"+"}</td>`;}html+="</tr>";}html+="</tbody></table>";container.innerHTML=html;bindScheduleInteractions(type,target);renderDisplayStats(type,target);
+  }
+  function bindScheduleInteractions(type,target){
+    APP_ROOT.querySelectorAll(".activity[draggable='true']").forEach(el=>{el.ondragstart=e=>{dragInfo={activityId:el.dataset.activity,offset:Number(el.dataset.offset)||0};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",el.dataset.activity);};el.ondragend=()=>{dragInfo=null;APP_ROOT.querySelectorAll(".drop-ready").forEach(x=>x.classList.remove("drop-ready"));};});
+    APP_ROOT.querySelectorAll(".slot").forEach(cell=>{
+      if(type==="section"){cell.ondragover=e=>{if(!cell.querySelector(".activity")&&!cell.classList.contains("closed")){e.preventDefault();cell.classList.add("drop-ready")}};cell.ondragleave=()=>cell.classList.remove("drop-ready");cell.ondrop=e=>{e.preventDefault();cell.classList.remove("drop-ready");if(dragInfo)moveActivity(dragInfo.activityId,Number(cell.dataset.day),Number(cell.dataset.period),dragInfo.offset);};}
+      cell.onclick=e=>{if(e.target.closest(".activity"))return;const sec=cell.dataset.section,day=Number(cell.dataset.day),period=Number(cell.dataset.period);if(closeMode&&type==="section"){toggleClosed(sec,day,period);return;}if(selectedPendingId&&type==="section")placePending(selectedPendingId,sec,day,period);};
+    });
+  }
+
+  function moveActivity(activityId,targetDay,targetPeriod,draggedOffset){
+    const found=removeActivity(state.schedule,activityId);if(!found)return;const activity=found.activity,start=targetPeriod-draggedOffset;
+    if(resourceAvailable(state.schedule,activity,targetDay,start,activityId)){placeActivity(state.schedule,activity,targetDay,start);saveLocal();renderDisplay();toast("تم نقل الحصة","success");}
+    else{placeActivity(state.schedule,activity,found.day,found.start);toast("لا يمكن النقل: تعارض أو خروج الكتلة عن اليوم","error");renderSchedule();}
+  }
+  function toggleClosed(sectionId,day,period){
+    if(state.schedule[sectionId][day][period]){toast("انقل الحصة أولًا قبل غلق الخانة","warn");return;}state.closed[sectionId]=state.closed[sectionId]||{};state.closed[sectionId][day]=state.closed[sectionId][day]||[];const list=state.closed[sectionId][day],idx=list.indexOf(period);if(idx>=0)list.splice(idx,1);else list.push(period);saveLocal();renderSchedule();
+  }
+  function placePending(activityId,sectionId,day,period){
+    const idx=state.pending.findIndex(a=>a.activityId===activityId);if(idx<0)return;const activity=state.pending[idx];if(activity.sectionId!==sectionId){toast("هذه الحصة تخص القسم "+activity.sectionId,"warn");return;}if(resourceAvailable(state.schedule,activity,day,period)){placeActivity(state.schedule,activity,day,period);state.pending.splice(idx,1);selectedPendingId=null;saveLocal();renderDisplay();toast("تم إدراج الحصة العالقة","success");}else toast("الموضع غير متاح أو توجد موارد متعارضة","error");
+  }
+
+  function renderPending(){
+    const list=byId("pendingList"),pending=state.pending||[];byId("pendingCount").textContent=pending.length;
+    if(!pending.length){list.className="no-data";list.innerHTML="لا توجد حصص عالقة.";return;}list.className="pending-list";list.innerHTML=pending.map(a=>`<div class="pending-item"><div><b>${esc(a.sectionId)} - ${esc(a.short)}</b><small>${a.duration>1?"كتلة من "+a.duration+" حصص":"حصة واحدة"} - ${esc((a.teachers||[]).join(" + "))}</small></div><button class="btn ${selectedPendingId===a.activityId?"btn-green":"btn-amber"} select-pending" data-id="${a.activityId}">${selectedPendingId===a.activityId?"محددة":"إدراج يدوي"}</button></div>`).join("");
+    list.querySelectorAll(".select-pending").forEach(btn=>btn.onclick=()=>{selectedPendingId=selectedPendingId===btn.dataset.id?null:btn.dataset.id;renderPending();toast(selectedPendingId?"اختر خانة فارغة من جدول القسم المطلوب":"تم إلغاء التحديد",selectedPendingId?"info":"warn");});
+  }
+
+  function viewOccupancy(type,target){let used=0;for(let d=0;d<5;d++)for(let p=0;p<8;p++)if(getViewCell(type,target,d,p))used++;return used}
+  function viewGaps(type,target){if(type!=="section")return 0;return state.schedule[target].reduce((n,row)=>n+dayGapCount(row),0)}
+  function renderDisplayStats(type,target){
+    const used=viewOccupancy(type,target),gaps=viewGaps(type,target),lateRem=type==="section"?state.schedule[target].flatMap((r,d)=>r.map((i,p)=>({i,p}))).filter(x=>x.i?.kind==="remedial"&&x.p>=6).length:0;
+    byId("displayStats").innerHTML=[["الحصص المشغولة",used],["الحصص الفارغة",40-used],["الفراغات الداخلية",gaps],["استدراك في 7-8",lateRem],["الحصص العالقة",state.pending.length]].map(([l,n])=>`<div class="metric"><b>${n}</b><span>${l}</span></div>`).join("");
+  }
+  function renderDisplay(){updateViewTargets();renderPending();updateHero();}
+
+  function exportJSON(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json;charset=utf-8"});downloadBlob(blob,"بيانات_جداول_التعليم_المتوسط_"+(state.schoolYear||"2027")+".json");}
+  function importJSON(file){const reader=new FileReader();reader.onload=()=>{try{state=normalizeState(JSON.parse(reader.result));makeSections();saveLocal();renderAll();toast("تم استيراد البيانات بنجاح","success");}catch(e){toast("ملف JSON غير صالح","error");}};reader.readAsText(file,"utf-8");}
+  function exportCSV(){
+    const type=byId("viewType").value,target=byId("viewTarget").value;const rows=[["الحصة",...DAYS]];
+    for(let p=0;p<8;p++){const row=[`الحصة ${p+1} (${state.periods[p]})`];for(let d=0;d<5;d++){const item=getViewCell(type,target,d,p);row.push(item?(item.viewLabel||item.short)+" | "+item.sectionId+" | "+(item.teachers||[]).join("+"):"");}rows.push(row);}
+    const csv="\ufeff"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");downloadBlob(new Blob([csv],{type:"text/csv;charset=utf-8"}),"جدول_"+target+".csv");
+  }
+  function downloadBlob(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;APP_ROOT.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+  function renderAll(){makeSections();renderSetup();renderHours();renderTeachers();renderGenerator();renderDisplay();updateHero();}
+  function bindEvents(){
+    APP_ROOT.querySelectorAll(".tab-btn").forEach(btn=>btn.onclick=()=>switchPage(btn.dataset.page));
+    byId("modalClose").onclick=closeModal;byId("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+    ["institutionName","schoolYear","locationName"].forEach(id=>byId(id).onchange=e=>{const key={institutionName:"institution",schoolYear:"schoolYear",locationName:"location"}[id];state[key]=e.target.value.trim();saveLocal();});
+    ["scienceLab","physicsLab","sportsField","computerLab"].forEach(id=>byId(id).onchange=e=>{state.facilities[id]=e.target.value.trim();state.schedule={};state.pending=[];saveLocal();});
+    byId("optTamazight").onchange=e=>{state.options.tamazight=e.target.checked;state.schedule={};state.pending=[];renderHoursSummary();saveLocal();};byId("optArts").onchange=e=>{state.options.arts=e.target.checked;state.schedule={};state.pending=[];renderHoursSummary();saveLocal();};
+    byId("rebuildSectionsBtn").onclick=()=>{APP_ROOT.querySelectorAll(".level-count").forEach(inp=>state.levelCounts[inp.dataset.level]=Number(inp.value)||1);if(!confirm("تطبيق عدد الأقسام الجديد وإعادة تهيئة الجدول؟"))return;makeSections();state.schedule={};state.pending=[];ensureScheduleShape();autoAssignAll();renderAll();saveLocal(false);};
+    byId("restoreHoursBtn").onclick=()=>{if(!confirm("استعادة المواقيت المرجعية؟"))return;const d=defaultState();state.hours=d.hours;state.remedial=d.remedial;state.schedule={};state.pending=[];renderHours();saveLocal();toast("تمت استعادة المواقيت","success")};
+    byId("restoreTeachersBtn").onclick=()=>{if(!confirm("استعادة رموز الأساتذة الافتراضية؟"))return;state.teachers=defaultState().teachers;ensureAssignments();autoAssignAll();renderTeachers();saveLocal();};
+    byId("autoAssignSubjectBtn").onclick=()=>{autoAssignSubject(byId("assignmentSubject").value);renderAssignmentTable();toast("تم توزيع المادة","success")};byId("autoAssignAllBtn").onclick=autoAssignAll;
+    ["rulePractical","ruleLateRemedial","ruleLatePE","ruleNoRepeat","ruleMinGaps"].forEach(id=>byId(id).onchange=pullRuleValues);
+    byId("validateBtn").onclick=()=>{pullRuleValues();const result=validateData(true);toast(result.ok?"اكتمل فحص البيانات":"توجد أخطاء مانعة",result.ok?"success":"error")};byId("generateBtn").onclick=generateSchedule;
+    byId("viewType").onchange=updateViewTargets;byId("viewTarget").onchange=renderSchedule;
+    byId("closeModeBtn").onclick=e=>{closeMode=!closeMode;e.currentTarget.classList.toggle("btn-amber",closeMode);toast(closeMode?"وضع الغلق مفعّل: انقر خانة فارغة":"تم إيقاف وضع الغلق",closeMode?"warn":"info")};
+    byId("printBtn").onclick=()=>window.print();byId("exportCsvBtn").onclick=exportCSV;byId("exportJsonBtn").onclick=exportJSON;byId("importJsonBtn").onclick=()=>byId("importJsonInput").click();byId("importJsonInput").onchange=e=>{if(e.target.files[0])importJSON(e.target.files[0]);e.target.value=""};
+  }
+
+  loadLocal();makeSections();bindEvents();renderAll();
+})();
+</script>
